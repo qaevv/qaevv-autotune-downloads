@@ -1,0 +1,43 @@
+name: Publish release
+
+# Drop the zips + notes.md into incoming/<version>/ and push: this publishes release v<version>
+# with those files, then removes the incoming folder so the repo stays small.
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'incoming/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish each version in incoming/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for dir in incoming/*/; do
+            VERSION=$(basename "$dir")
+            TAG="v$VERSION"
+            NOTES="$dir/notes.md"
+            [ -f "$NOTES" ] || { echo "QAEVV Autotune $VERSION" > /tmp/notes.md; NOTES=/tmp/notes.md; }
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "$TAG exists, updating files"
+              gh release upload "$TAG" "$dir"*.zip --clobber
+            else
+              gh release create "$TAG" "$dir"*.zip --title "QAEVV Autotune $VERSION" --notes-file "$NOTES" --latest
+            fi
+          done
+
+      - name: Clean up incoming/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git rm -rq incoming
+          git commit -m "Published release, clearing incoming/ [skip ci]" && git push
