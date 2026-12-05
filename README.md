@@ -1,16 +1,27 @@
 # QAEVV Autotune — Downloads
 
-Real-time pitch correction for macOS (VST3 + AU), by **QAEVV** · [adrianodavi.com](https://adrianodavi.com)
+Real-time pitch correction for macOS (VST3 + AU) and Windows (VST3 + standalone), by **QAEVV** · [adrianodavi.com](https://adrianodavi.com)
 
 > Trial build. Expect bugs — and please tell me about them (see Feedback below).
 
 ## Download
 
-Go to **[Releases](../../releases/latest)** and download `QAEVV-Autotune-macOS-<version>.zip`.
+Go to **[Releases](../../releases/latest)** and download the zip for your system:
 
-**Requirements:** macOS 11 or newer, Apple Silicon or Intel. Any DAW that loads VST3 or AU (FL Studio, Logic, Ableton, Reaper, …).
+- `QAEVV-Autotune-macOS-<version>.zip` — macOS 11 or newer, Apple Silicon or Intel. VST3 + AU.
+- `QAEVV-Autotune-Windows-<version>.zip` — Windows 10/11, 64-bit. VST3 + standalone app.
 
-## Install
+Works in any DAW that loads VST3 (or AU on Mac): FL Studio, Ableton, Reaper, Logic, Cubase, …
+
+## Install — Windows
+
+1. Unzip the whole folder.
+2. Double-click **install-windows.bat** and click **Yes** when Windows asks for permission. If SmartScreen warns about an unknown publisher, click **More info → Run anyway** (the build isn't code-signed yet).
+3. Restart your DAW and rescan plugins.
+
+It copies `QAEVV Autotune.vst3` to `C:\Program Files\Common Files\VST3`. To uninstall, delete it from there. `QAEVV Autotune.exe` runs without a DAW.
+
+## Install — macOS
 
 1. Unzip the download.
 2. Open **Terminal**, type `cd ` (with a space), drag the unzipped folder into the Terminal window, press Return.
